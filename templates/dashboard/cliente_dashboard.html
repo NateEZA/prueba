@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %}Mi Perfil{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 20px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <h2 style="color: var(--primary-color); margin: 0;">Mi Perfil</h2>
+            <p style="color: var(--text-light); margin-top: 5px;">Gestiona tu actividad y revisa tus compras.</p>
+        </div>
+        <div>
+            <span style="background-color: #e0e7ff; color: #3730a3; padding: 6px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; border: 1px solid #c7d2fe;">
+                Cliente Verificado
+            </span>
+        </div>
+    </div>
+
+    <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+        
+        <div style="flex: 1; min-width: 250px;">
+            <div style="background: #f8fafc; padding: 25px; border-radius: 8px; border: 1px solid var(--border-color);">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="width: 80px; height: 80px; background-color: #cbd5e1; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; color: #64748b; font-size: 2rem; font-weight: bold;">
+                        {{ session.get('user_nombre')[0] | upper }}
+                    </div>
+                    <h3 style="margin: 0; color: var(--text-dark);">{{ session.get('user_nombre') }}</h3>
+                    <span style="color: var(--text-light); font-size: 0.9rem;">@{{ session.get('user_nombre').lower().replace(' ', '') }}</span>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 20px 0;">
+
+                <div style="margin-bottom: 15px;">
+                    <small style="color: var(--text-light); display: block; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.5px;">Estado de cuenta</small>
+                    <span style="color: var(--success); font-weight: 600; display: flex; align-items: center; gap: 5px;">
+                        ● Activa
+                    </span>
+                </div>
+
+                <a href="{{ url_for('productos') }}" class="btn btn-primary" style="width: 100%; box-sizing: border-box; display: block; margin-top: 20px;">
+                    Ir a la Tienda
+                </a>
+            </div>
+        </div>
+
+        <div style="flex: 3; min-width: 300px;">
+            <h3 style="margin-top: 0; margin-bottom: 20px; color: var(--text-dark); border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;">
+                Historial de Compras
+            </h3>
+
+            {% if orders %}
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th># Orden</th>
+                                <th>Fecha</th>
+                                <th>Detalle</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders %}
+                            <tr>
+                                <td><strong>#{{ order.id }}</strong></td>
+                                <td style="color: var(--text-light); font-size: 0.9rem;">
+                                    {{ order.fecha.strftime('%d/%m/%Y') }}
+                                </td>
+                                <td>
+                                    <span style="display: block; color: var(--text-dark); font-weight: 500;">Compra Web</span>
+                                    <small style="color: var(--text-light);">{{ order.detalle }}</small>
+                                </td>
+                                <td style="font-weight: bold; color: var(--primary-color);">
+                                    ${{ order.total }}
+                                </td>
+                                <td>
+                                    <span style="background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; border: 1px solid #bbf7d0;">
+                                        Pagado
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div style="text-align: center; padding: 50px; border: 1px dashed var(--border-color); border-radius: 8px; background-color: #fff;">
+                    <p style="color: var(--text-light); margin-bottom: 20px; font-size: 1.1rem;">Aún no has realizado ninguna compra.</p>
+                    <a href="{{ url_for('productos') }}" class="btn btn-outline">Explorar Catálogo de Productos</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

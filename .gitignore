@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.pyc
+instance/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.env
+tienda_premium.db
+appp.db
+tienda_nueva.db

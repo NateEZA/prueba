@@ -1,0 +1,10 @@
+<!-- templates/operador_dashboard.html -->
+{% extends 'base.html' %}
+{% block title %}Operador - MiSistema{% endblock %}
+{% block content %}
+<h2>Dashboard - Operador</h2>
+<p>Aquí el operador puede procesar órdenes y revisar inventario (simulado).</p>
+<section class="quick-actions">
+  <a class="btn" href="{{ url_for('productos') }}">Ver Productos</a>
+</section>
+{% endblock %}

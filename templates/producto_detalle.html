@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.nombre }}{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 900px; margin: 40px auto; overflow: hidden;">
+    <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+        
+        <div style="flex: 1; min-width: 300px; height: 400px; background: #fff; border-radius: 12px; border: 1px solid var(--border-color); padding: 10px;">
+            <div class="zoom-container" onmousemove="zoom(event)" onmouseleave="resetZoom(event)">
+                <img src="{{ product.imagen }}" alt="{{ product.nombre }}" class="zoom-img">
+            </div>
+        </div>
+        
+        <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; justify-content: center;">
+            <div style="margin-bottom: 20px;">
+                <h2 style="font-size: 2.2rem; margin: 0 0 10px 0; color: var(--primary-color);">{{ product.nombre }}</h2>
+                
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    {% set avg = product.get_average_rating() %}
+                    <span class="stars-display">
+                        {% for i in range(1, 6) %}
+                            {{ '★' if i <= avg else '☆' }}
+                        {% endfor %}
+                    </span>
+                    <span style="color: var(--text-light); font-size: 0.9rem;">
+                        ({{ product.reviews|length }} opiniones)
+                    </span>
+                </div>
+            </div>
+
+            <p style="font-size: 1.1rem; color: var(--text-dark); line-height: 1.6; margin-bottom: 30px;">
+                {{ product.descripcion }}
+            </p>
+            
+            <div style="margin-bottom: 30px; padding: 20px; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border-color);">
+                <span style="font-size: 2.5rem; font-weight: 700; color: var(--primary-color); display: block;">${{ product.precio }}</span>
+                <span style="color: var(--success); font-weight: 600; display: flex; align-items: center; gap: 5px; margin-top: 5px;">
+                    🚚 Entrega estimada: {{ product.entrega }}
+                </span>
+            </div>
+
+            <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); margin-top: 20px;">
+                <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="post" style="display: flex; gap: 15px; align-items: center;">
+                    
+                    <div style="width: 100px;">
+                        <label style="font-weight: 600; color: var(--text-dark); display: block; margin-bottom: 5px; font-size: 0.9rem;">Cantidad:</label>
+                        <input type="number" name="cantidad" value="1" min="1" max="50" required 
+                               style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; text-align: center; font-weight: bold; font-size: 1.1rem;">
+                    </div>
+
+                    <div style="flex: 1; display: flex; gap: 10px; align-items: flex-end;">
+                        <button type="submit" class="btn btn-accent" style="flex: 1; padding: 12px; font-size: 1.1rem; height: 46px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <span>🛒</span> Agregar al Carrito
+                        </button>
+                        
+                        <a href="{{ url_for('productos') }}" class="btn btn-outline" style="padding: 12px; font-size: 1.1rem; height: 46px; display: flex; align-items: center; text-decoration: none; box-sizing: border-box;">
+                            Volver
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card" style="max-width: 900px; margin: 30px auto;">
+    <h3 style="border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 20px; color: var(--primary-color);">Opiniones del Producto</h3>
+
+    <div style="background: #f8fafc; padding: 20px; border-radius: 8px; margin-bottom: 30px; border: 1px dashed var(--border-color);">
+        <h4 style="margin-top: 0;">Deja tu opinión</h4>
+        <form method="post">
+            <div style="margin-bottom: 15px;">
+                <label style="font-weight: 600; display: block; margin-bottom: 5px;">Calificación:</label>
+                <div class="star-rating">
+                    <input type="radio" id="star5" name="rating" value="5" required/><label for="star5" title="Excelente">★</label>
+                    <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="Muy bueno">★</label>
+                    <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="Regular">★</label>
+                    <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="Malo">★</label>
+                    <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="Pésimo">★</label>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label style="font-weight: 600; display: block; margin-bottom: 5px;">Comentario:</label>
+                <textarea name="comentario" rows="3" placeholder="Cuéntanos qué te pareció..." required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px;"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Publicar Opinión</button>
+        </form>
+    </div>
+
+    <div>
+        {% if product.reviews %}
+            {% for review in product.reviews %}
+            <div class="review-item">
+                <div class="review-header">
+                    <div>
+                        <strong style="color: var(--text-dark);">{{ review.user.nombre }}</strong>
+                        <span style="font-size: 0.8rem; background: #e0f2fe; color: #0369a1; padding: 2px 6px; border-radius: 4px; margin-left: 5px;">
+                            {{ review.user.role | capitalize }}
+                        </span>
+                    </div>
+                    <div class="stars-display" style="font-size: 1rem;">
+                        {% for i in range(1, 6) %}
+                            {{ '★' if i <= review.rating else '☆' }}
+                        {% endfor %}
+                    </div>
+                </div>
+                <p style="margin: 5px 0; color: var(--text-light);">{{ review.comentario }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p style="color: var(--text-light); text-align: center;">Aún no hay opiniones. ¡Sé el primero en comentar!</p>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    function zoom(e) {
+        const container = e.currentTarget;
+        const img = container.querySelector('.zoom-img');
+        const rect = container.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const xPercent = (x / rect.width) * 100;
+        const yPercent = (y / rect.height) * 100;
+        img.style.transformOrigin = `${xPercent}% ${yPercent}%`;
+    }
+    function resetZoom(e) {
+        const img = e.currentTarget.querySelector('.zoom-img');
+        img.style.transformOrigin = "center center";
+    }
+</script>
+{% endblock %}

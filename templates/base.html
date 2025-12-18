@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Abarrotes Don Chuy{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <h1><a href="{{ url_for('index') }}" style="text-decoration:none; color:white;">Abarrotes Don Chuy</a></h1>
+            <nav>
+                <a href="{{ url_for('index') }}">Inicio</a>
+                <a href="{{ url_for('productos') }}">Catálogo</a>
+                
+                {% if session.get('user_id') %}
+                    
+                    {% if session.get('role') == 'cliente' %}
+                        <a href="{{ url_for('cliente_dashboard') }}" style="background-color: rgba(255,255,255,0.2); border-radius: 4px;">
+                            👤 Mi Cuenta
+                        </a>
+                    {% endif %}
+
+                    {% if session.get('role') == 'vendedor' %}
+                        <a href="{{ url_for('vendedor_dashboard') }}" class="btn btn-accent" style="padding: 5px 15px; margin-left: 10px; color: white !important;">
+                            Gestionar Productos
+                        </a>
+                    {% endif %}
+
+                    <a href="{{ url_for('ver_carrito') }}" class="nav-btn-cart">Carrito 🛒</a>
+                    
+                    <span style="color: #bfdbfe; font-size: 0.9rem; margin-left: 15px;">| Hola, {{ session.get('user_nombre') }}</span>
+                    <a href="{{ url_for('logout') }}" style="color: #fca5a5; margin-left: 10px;">Salir</a>
+                
+                {% else %}
+                    <a href="{{ url_for('login') }}">Ingresar</a>
+                    <a href="{{ url_for('register') }}" class="btn btn-primary" style="color:white; margin-left:10px;">Crear Cuenta</a>
+                {% endif %}
+                {% if session.get('role') == 'admin' %}
+    <a href="{{ url_for('admin_dashboard') }}">Panel Admin</a>
+   
+{% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        &copy; 2025 Abarrotes Don Chuy S.A. de C.V. - Todos los derechos reservados.
+    </footer>
+</body>
+</html>

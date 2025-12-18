@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block title %}Panel de Control{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 30px;">
+    <h2 style="color: var(--primary-color);">Panel de Control - Administrador</h2>
+    <p style="color: var(--text-light);">Resumen de operaciones y ventas del mes.</p>
+</div>
+
+<div class="productos-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 40px;">
+    
+    <div class="card" style="text-align: center; border-left: 5px solid var(--success-color);">
+        <h3 style="margin: 0; color: var(--text-light); font-size: 0.9rem; text-transform: uppercase;">Ingresos Totales</h3>
+        <p style="font-size: 2.2rem; font-weight: bold; color: var(--text-dark); margin: 10px 0;">${{ total_ventas }}</p>
+        <small style="color: var(--success-color);">Acumulado histórico</small>
+    </div>
+
+    <div class="card" style="text-align: center; border-left: 5px solid var(--accent-color);">
+        <h3 style="margin: 0; color: var(--text-light); font-size: 0.9rem; text-transform: uppercase;">Total Pedidos</h3>
+        <p style="font-size: 2.2rem; font-weight: bold; color: var(--text-dark); margin: 10px 0;">{{ total_ordenes }}</p>
+        <small style="color: var(--accent-color);">Órdenes procesadas</small>
+    </div>
+
+    <div class="card" style="text-align: center; border-left: 5px solid var(--primary-color);">
+        <h3 style="margin: 0; color: var(--text-light); font-size: 0.9rem; text-transform: uppercase;">Usuarios</h3>
+        <p style="font-size: 2.2rem; font-weight: bold; color: var(--text-dark); margin: 10px 0;">{{ u_count }}</p>
+        <small style="color: var(--primary-color);">Registrados en sistema</small>
+    </div>
+
+    <div class="card" style="text-align: center; border-left: 5px solid #6366f1;">
+        <h3 style="margin: 0; color: var(--text-light); font-size: 0.9rem; text-transform: uppercase;">Inventario</h3>
+        <p style="font-size: 2.2rem; font-weight: bold; color: var(--text-dark); margin: 10px 0;">{{ p_count }}</p>
+        <small style="color: #6366f1;">Productos activos</small>
+    </div>
+</div>
+
+<div style="display: flex; gap: 30px; flex-wrap: wrap;">
+    
+    <div class="card" style="flex: 2; min-width: 400px;">
+        <h3 style="margin-top: 0; color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Últimos Pedidos</h3>
+        
+        {% if pedidos %}
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Detalle</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in pedidos %}
+                    <tr>
+                        <td>#{{ p.id }}</td>
+                        <td style="font-size: 0.85rem;">{{ p.fecha.strftime('%d/%m %H:%M') }}</td>
+                        <td>
+                            <strong>{{ p.user.nombre if p.user else 'Eliminado' }}</strong>
+                            <br><small>({{ p.user.username if p.user else '---' }})</small>
+                        </td>
+                        <td style="font-size: 0.85rem; max-width: 200px;">{{ p.detalle }}</td>
+                        <td style="font-weight: bold; color: var(--success-color);">${{ p.total }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p style="color: var(--text-light); text-align: center; padding: 20px;">No hay pedidos registrados.</p>
+        {% endif %}
+    </div>
+
+    <div class="card" style="flex: 1; min-width: 250px;">
+        <h3 style="margin-top: 0; color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Más Vendidos</h3>
+        
+        <ul style="list-style: none; padding: 0;">
+            {% for prod in top_productos %}
+            <li style="display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--border-color);">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="background: #f1f5f9; padding: 5px; border-radius: 4px;">
+                        <span style="font-weight: bold; color: var(--primary-color);">#{{ loop.index }}</span>
+                    </div>
+                    <div>
+                        <span style="display: block; font-weight: 500;">{{ prod.nombre }}</span>
+                    </div>
+                </div>
+                <span style="background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem; font-weight: bold;">
+                    {{ prod.sold_count }} ventas
+                </span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+<div style="margin-top: 20px; text-align: right;">
+    <a href="{{ url_for('users_list') }}" class="btn btn-primary">Gestionar Permisos de Usuarios</a>
+</div>
+{% endblock %}

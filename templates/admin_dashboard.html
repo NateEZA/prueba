@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<h2>Panel de Administrador</h2>
+<p>Total usuarios: {{ users_count }}</p>
+<p>Total productos: {{ products_count }}</p>
+<a href="{{ url_for('users_list') }}" class="btn">Gestionar Usuarios</a>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width:500px; margin:auto;">
+    <h2>Editar Usuario: {{ user.username }}</h2>
+    <form method="post">
+        <label>Nombre</label>
+        <input type="text" name="nombre" value="{{ user.nombre }}" required>
+        
+        <label>Usuario</label>
+        <input type="text" name="username" value="{{ user.username }}" required>
+        
+        <label>Rol</label>
+        <select name="role" style="background-color: #fffbeb;">
+            <option value="cliente" {% if user.role=='cliente' %}selected{% endif %}>Cliente</option>
+            <option value="vendedor" {% if user.role=='vendedor' %}selected{% endif %}>Vendedor</option>
+            <option value="admin" {% if user.role=='admin' %}selected{% endif %}>Admin (Requiere autorización de Nate)</option>
+        </select>
+        <small style="display:block; margin-top:-10px; margin-bottom:15px; color:#d97706;">
+            ⚠️ Solo la cuenta 'nate' puede guardar cambios si el rol es Admin.
+        </small>
+        
+        <label>Nueva Contraseña (Opcional)</label>
+        <input type="password" name="password" placeholder="Dejar vacío para mantener la actual">
+        
+        <button type="submit" class="btn btn-success">Guardar Cambios</button>
+        <a href="{{ url_for('users_list') }}" class="btn btn-outline">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

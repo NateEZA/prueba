@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Vendedor{% endblock %}
+{% block content %}
+<h2>Panel del Vendedor</h2>
+<p>Aquí puedes gestionar inventario y pedidos.</p>
+<a href="{{ url_for('productos') }}" class="btn">Ver Productos</a>
+{% endblock %}

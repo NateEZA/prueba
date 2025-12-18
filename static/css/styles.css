@@ -1,0 +1,379 @@
+/* static/css/styles.css */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+    --primary-color: #1e3a8a;       /* Azul marino corporativo */
+    --primary-light: #3b82f6;       /* Azul brillante para hover */
+    --accent-color: #f59e0b;        /* Ámbar para acciones importantes */
+    --text-dark: #1f2937;           /* Texto casi negro */
+    --text-light: #6b7280;          /* Texto secundario */
+    --bg-body: #eef2f6;             /* Gris azulado muy suave (no blanco) */
+    --bg-card: #ffffff;
+    --border-color: #cbd5e1;        /* Bordes visibles */
+    --header-height: 70px;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-dark);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- HEADER SÓLIDO Y ESTRUCTURADO --- */
+header {
+    background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%); /* Degradado profesional */
+    color: white;
+    height: var(--header-height);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+header h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+header h1 a { text-decoration: none; color: white; }
+
+/* Navegación tipo "Pestaña" o botón */
+nav a {
+    color: #e0e7ff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    margin-left: 5px;
+    font-size: 0.95rem;
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+}
+
+.nav-btn-cart {
+    background-color: var(--accent-color);
+    color: #fff !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    border: 1px solid #d97706;
+}
+
+.nav-btn-cart:hover {
+    background-color: #d97706;
+    transform: translateY(-1px);
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+    flex: 1;
+}
+
+/* --- TARJETAS ROBUSTAS --- */
+/* No flotantes, sino con bordes definidos y estructura */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color); /* Borde visible */
+    border-radius: 6px; /* Bordes menos redondeados, más serio */
+    padding: 25px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* Sombra sutil */
+    margin-bottom: 25px;
+    position: relative;
+}
+
+/* Encabezados de sección dentro de tarjetas */
+.card h2 {
+    margin-top: 0;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+/* --- BOTONES CON RELIEVE --- */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: center;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: #1e3a8a;
+}
+.btn-primary:hover {
+    background-color: #172554;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.btn-accent {
+    background-color: var(--accent-color);
+    color: white;
+    border-color: #d97706;
+}
+.btn-accent:hover { background-color: #d97706; }
+
+.btn-success { background-color: #15803d; color: white; }
+.btn-danger { background-color: #b91c1c; color: white; }
+
+.btn-outline {
+    background-color: white;
+    color: var(--text-dark);
+    border: 1px solid var(--border-color);
+}
+.btn-outline:hover { background-color: #f8fafc; border-color: #94a3b8; }
+
+/* --- GRID DE PRODUCTOS --- */
+/* --- GRID DE PRODUCTOS (Filas de 3) --- */
+.productos-grid {
+    display: grid;
+    /* Esto fuerza exactamente 3 columnas del mismo ancho */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; /* Espacio entre tarjetas */
+    margin-bottom: 40px;
+}
+
+/* --- RESPONSIVE (Para que se vea bien en tablet y celular) --- */
+
+/* En pantallas medianas (Tablets), bajamos a 2 columnas */
+@media (max-width: 992px) {
+    .productos-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* En pantallas pequeñas (Celulares), bajamos a 1 columna */
+@media (max-width: 600px) {
+    .productos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.producto-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s;
+}
+
+.producto-card:hover {
+    border-color: var(--primary-light);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.producto-header {
+    background-color: #f8fafc;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    height: 200px; /* Altura fija para imagen */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.producto-header img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply; /* Fusiona fondo blanco de img con fondo gris */
+}
+
+.producto-body {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.producto-body h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+.producto-meta {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.producto-price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+/* --- TABLAS DE DATOS --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border: 1px solid var(--border-color);
+}
+
+th {
+    background-color: #f1f5f9;
+    color: var(--text-dark);
+    font-weight: 700;
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 2px solid var(--border-color);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border-color);
+    color: #475569;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover { background-color: #f8fafc; }
+
+/* --- FORMULARIOS --- */
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    margin-bottom: 15px;
+    background-color: #fff;
+    font-size: 1rem;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary-light);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+/* --- EFECTO DE ZOOM --- */
+.zoom-container {
+    position: relative;
+    overflow: hidden; /* Evita que la imagen se salga del cuadro al hacer zoom */
+    cursor: crosshair; /* Cambia el cursor para indicar que se puede interactuar */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.zoom-img {
+    transition: transform 0.1s ease-out; /* Transición suave pero rápida */
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform-origin: center center;
+    will-change: transform; /* Optimización de rendimiento */
+}
+
+/* Al pasar el mouse, agrandamos la imagen */
+.zoom-container:hover .zoom-img {
+    transform: scale(2); /* Nivel de zoom (2x) */
+}
+
+/* --- MENSAJES FLASH --- */
+.flash {
+    padding: 15px;
+    margin-bottom: 25px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-weight: 500;
+}
+.flash-success { background-color: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+.flash-danger { background-color: #fef2f2; border-color: #fecaca; color: #991b1b; }
+.flash-warning { background-color: #fffbeb; border-color: #fde68a; color: #92400e; }
+/* --- SISTEMA DE ESTRELLAS (RESEÑAS) --- */
+
+/* Estilos para el formulario de votación */
+.star-rating {
+    direction: rtl; /* De derecha a izquierda para el efecto hover */
+    display: inline-flex;
+    font-size: 2rem;
+    padding: 0;
+    border: none;
+}
+
+.star-rating input {
+    display: none; /* Ocultamos los radio buttons reales */
+}
+
+.star-rating label {
+    color: #cbd5e1; /* Color gris (inactivo) */
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input:checked ~ label {
+    color: #f59e0b; /* Color dorado (activo) */
+}
+
+/* Estilos para mostrar estrellas ya guardadas (Listado) */
+.stars-display {
+    color: #f59e0b;
+    font-size: 1.2rem;
+}
+.stars-gray {
+    color: #cbd5e1;
+}
+
+/* Contenedor de comentarios */
+.review-item {
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 0;
+}
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+/* --- FOOTER --- */
+footer {
+    background-color: #1e293b; /* Pie de página oscuro */
+    color: #94a3b8;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: auto;
+    border-top: 4px solid var(--accent-color);
+}

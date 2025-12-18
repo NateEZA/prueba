@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Editar Producto{% endblock %}
+
+{% block content %}
+<div style="max-width: 700px; margin: 0 auto;">
+    <div class="card">
+        <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 20px; margin-bottom: 25px;">
+            <h2 style="margin: 0; color: var(--primary-color);">Editar Producto</h2>
+            <p style="margin: 5px 0 0; color: #64748b;">Modifica los detalles de <strong>{{ product.nombre }}</strong>.</p>
+        </div>
+        
+        <form method="post" enctype="multipart/form-data">
+            
+            <label style="font-weight: 600; display: block; margin-bottom: 5px;">Nombre del Producto</label>
+            <input type="text" name="nombre" value="{{ product.nombre }}" required>
+
+            <div style="display: flex; gap: 20px;">
+                <div style="flex: 1;">
+                    <label style="font-weight: 600; display: block; margin-bottom: 5px;">Precio ($)</label>
+                    <input type="number" step="0.01" name="precio" value="{{ product.precio }}" required>
+                </div>
+                <div style="flex: 1;">
+                    <label style="font-weight: 600; display: block; margin-bottom: 5px;">Tiempo de Entrega</label>
+                    <input type="text" name="entrega" value="{{ product.entrega }}" required>
+                </div>
+            </div>
+
+            <label style="font-weight: 600; display: block; margin-bottom: 5px;">Descripción</label>
+            <textarea name="descripcion" rows="4" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); margin-bottom: 20px; font-family: inherit;">{{ product.descripcion }}</textarea>
+
+            <div style="background: #f1f5f9; padding: 20px; border-radius: 8px; border: 2px dashed #cbd5e1; margin-bottom: 25px; display: flex; align-items: center; gap: 20px;">
+                <img src="{{ product.imagen }}" alt="Actual" style="width: 80px; height: 80px; object-fit: contain; background: white; padding: 5px; border-radius: 4px;">
+                
+                <div style="flex: 1;">
+                    <label style="font-weight: 600; color: #1e3a8a; display: block; margin-bottom: 5px;">Cambiar Imagen (Opcional)</label>
+                    <input type="file" name="imagen" accept="image/*" style="border: none; background: transparent; width: auto;">
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 15px; border-top: 1px solid var(--border-color); padding-top: 20px;">
+                <button type="submit" class="btn btn-primary" style="flex: 2;">Guardar Cambios</button>
+                <a href="{{ url_for('vendedor_dashboard') }}" class="btn btn-outline" style="flex: 1;">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

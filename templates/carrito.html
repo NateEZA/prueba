@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Tu Carrito de Compras</h2>
+
+{% if items %}
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Precio Unit.</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.product.nombre }}</td>
+                <td>${{ item.product.precio }}</td>
+                <td>{{ item.cantidad }}</td>
+                <td>${{ item.product.precio * item.cantidad }}</td>
+                <td>
+                    <a href="{{ url_for('borrar_item_carrito', item_id=item.id) }}" class="btn btn-danger" style="padding:5px 10px; font-size:0.8em;">X</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <div style="text-align:right; margin-top:20px;">
+        <h3>Total a Pagar: <span style="color:var(--primary-color);">${{ total }}</span></h3>
+        <a href="{{ url_for('checkout_carrito') }}" class="btn btn-success" style="font-size:1.2em;">Proceder al Pago</a>
+    </div>
+</div>
+{% else %}
+    <p>Tu carrito está vacío. <a href="{{ url_for('productos') }}">Ir a comprar</a>.</p>
+{% endif %}
+{% endblock %}

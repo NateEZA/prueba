@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Panel de Gestión{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 2px solid #f1f5f9; padding-bottom: 20px; margin-bottom: 20px;">
+        <div>
+            <h2 style="margin:0; color: var(--primary-color);">Gestión de Productos</h2>
+            <p style="margin:5px 0 0; color: var(--text-light);">
+                {% if session.get('role') == 'admin' %}
+                    Modo Administrador: Control total del inventario.
+                {% else %}
+                    Gestiona tus productos en venta.
+                {% endif %}
+            </p>
+        </div>
+        <div>
+            <a href="{{ url_for('crear_producto') }}" class="btn btn-primary">
+                + Nuevo Producto
+            </a>
+        </div>
+    </div>
+
+    {% if products %}
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Imagen</th>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Ventas</th>
+                    <th style="text-align: right;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in products %}
+                <tr>
+                    <td style="width: 80px;">
+                        <img src="{{ p.imagen or url_for('static', filename='img/laptop.jpg') }}" 
+                             alt="img" 
+                             style="width: 50px; height: 50px; object-fit: contain; border-radius: 4px; border: 1px solid #e2e8f0;">
+                    </td>
+                    <td>
+                        <strong style="color: var(--text-dark);">{{ p.nombre }}</strong>
+                        <br>
+                        <small style="color: var(--text-light);">{{ (p.descripcion or '')[:40] }}...</small>
+                    </td>
+                    <td style="font-weight: bold; color: var(--primary-color);">
+                        ${{ p.precio }}
+                    </td>
+                    <td>
+                        <span style="background: #f1f5f9; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; color: #64748b;">
+                            {{ p.sold_count }} vendidos
+                        </span>
+                    </td>
+                    <td style="text-align: right;">
+                        <div style="display: flex; gap: 5px; justify-content: flex-end;">
+                            <a href="{{ url_for('producto_detalle', product_id=p.id) }}" class="btn btn-outline" style="padding: 5px 10px; font-size: 0.8rem;">
+                                👁️ Ver
+                            </a>
+
+                            {% if p.vendor_id == session.get('user_id') %}
+                            <a href="{{ url_for('edit_product', product_id=p.id) }}" class="btn btn-primary" style="padding: 5px 10px; font-size: 0.8rem; background-color: #3b82f6; border-color: #3b82f6;">
+                                ✏️ Editar
+                            </a>
+                            {% endif %}
+
+                            {% if session.get('role') == 'admin' or p.vendor_id == session.get('user_id') %}
+                            <form action="{{ url_for('delete_product', product_id=p.id) }}" method="post" onsubmit="return confirm('¿⚠️ Estás seguro de eliminar este producto?');" style="display:inline;">
+                                <button type="submit" class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8rem;">
+                                    🗑️
+                                </button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div style="text-align: center; padding: 50px; background: #f8fafc; border-radius: 8px; border: 1px dashed var(--border-color);">
+            <p style="color: var(--text-light); font-size: 1.1rem;">El inventario está vacío.</p>
+            <a href="{{ url_for('crear_producto') }}" class="btn btn-accent">Agregar primer producto</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

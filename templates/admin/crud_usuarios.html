@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Gestión Usuarios{% endblock %}
+{% block content %}
+<h2>Gestión de Usuarios</h2>
+<a href="{{ url_for('register') }}" class="btn btn-primary">Crear Usuario Nuevo</a>
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>Nombre</th><th>Usuario</th><th>Rol</th><th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.id }}</td>
+                <td>{{ u.nombre }}</td>
+                <td>{{ u.username }}</td>
+                <td>
+                    {% if u.role=='admin' %}
+                    <span style="padding:4px 8px; border-radius:4px; font-weight:bold; background-color:#d1fae5; color:#065f46;">{{ u.role }}</span>
+                    {% elif u.role=='vendedor' %}
+                    <span style="padding:4px 8px; border-radius:4px; font-weight:bold; background-color:#fef3c7; color:#92400e;">{{ u.role }}</span>
+                    {% else %}
+                    <span style="padding:4px 8px; border-radius:4px; font-weight:bold; background-color:#e0f2fe; color:#075985;">{{ u.role }}</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ url_for('users_edit', user_id=u.id) }}" class="btn btn-warning" style="padding:5px 10px; font-size:0.8em;">Editar</a>
+                    <form action="{{ url_for('users_delete', user_id=u.id) }}" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-danger" style="padding:5px 10px; font-size:0.8em;" onclick="return confirm('¿Eliminar?')">Borrar</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

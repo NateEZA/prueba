@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Usuarios (CRUD)</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; background-color: #fce4ec; }
+        h1 { color: #d81b60; }
+        table { width: 80%; border-collapse: collapse; margin-top: 20px; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #f8bbd0; padding: 10px; text-align: left; }
+        th { background-color: #d81b60; color: white; }
+        .action-btn { padding: 5px 10px; margin-right: 5px; cursor: pointer; border-radius: 3px; }
+        .edit-btn { background-color: #03a9f4; color: white; }
+        .delete-btn { background-color: #e53935; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Administración de Usuarios 🔒</h1>
+    <p><a href="/logout">Cerrar Sesión</a> | <a href="/admin/dashboard">Volver al Panel</a></p>
+
+    <p>Aquí se listaría la tabla de usuarios con opciones para Crear, Leer, Actualizar y Eliminar (CRUD).</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Rol</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>admin</td>
+                <td>admin</td>
+                <td>
+                    <button class="action-btn edit-btn">Editar</button>
+                    <button class="action-btn delete-btn">Eliminar</button>
+                </td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>clientex</td>
+                <td>cliente</td>
+                <td>
+                    <button class="action-btn edit-btn">Editar</button>
+                    <button class="action-btn delete-btn">Eliminar</button>
+                </td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>operadorx</td>
+                <td>operador</td>
+                <td>
+                    <button class="action-btn edit-btn">Editar</button>
+                    <button class="action-btn delete-btn">Eliminar</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

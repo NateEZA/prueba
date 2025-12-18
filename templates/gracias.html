@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Compra Finalizada{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 40px auto;">
+    <div class="card" style="text-align: center; padding: 50px 30px; border-top: 5px solid var(--success-color);">
+        
+        <div style="background-color: #dcfce7; color: #15803d; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; border: 2px solid #bbf7d0;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+
+        <h1 style="color: var(--primary-color); margin-bottom: 10px;">¡Gracias por tu compra!</h1>
+        <p style="color: var(--text-light); font-size: 1.1rem; margin-bottom: 30px;">
+            Tu pedido ha sido procesado correctamente y pronto será enviado.
+        </p>
+
+        <div style="background: #f8fafc; padding: 20px; border: 1px dashed var(--border-color); margin-bottom: 30px; text-align: left;">
+            <p style="margin: 0; font-weight: bold; color: var(--text-dark);">Resumen rápido:</p>
+            <ul style="margin: 10px 0 0 20px; color: var(--text-light);">
+                <li>Pago procesado con éxito.</li>
+                <li>Correo de confirmación enviado.</li>
+            </ul>
+        </div>
+
+        <a href="{{ url_for('productos') }}" class="btn btn-primary" style="padding: 12px 30px; font-size: 1rem;">
+            Volver al Catálogo de Productos
+        </a>
+    </div>
+</div>
+{% endblock %}
